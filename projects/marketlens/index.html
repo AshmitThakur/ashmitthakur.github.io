@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which city gets the next store? | Ashmit Thakur</title>
+<meta name="description" content="MarketLens ranks 22 cities in Ecuador from real supermarket sales. Move the weights and see whether Quito still comes first.">
+<link rel="canonical" href="https://ashmitthakur.github.io/projects/marketlens/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ashmitthakur.github.io/projects/marketlens/">
+<meta property="og:title" content="Which city gets the next store?">
+<meta property="og:description" content="MarketLens ranks 22 cities in Ecuador from real supermarket sales. Move the weights and see whether Quito still comes first.">
+<meta property="og:image" content="https://ashmitthakur.github.io/images/share-marketlens.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc917' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23bde5fa' d='M16 0h16v16H16z'/%3E%3Cpath fill='%232456d6' d='M0 16h16v16H0z'/%3E%3Cpath fill='%230a0f1c' d='M16 16h16v16H16z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=5">
+<link rel="stylesheet" href="../project.css?v=1">
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav">
+  <a class="name" href="../../">Ashmit Thakur</a>
+  <nav aria-label="Site">
+    <a href="../../#projects">Projects</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+  <a class="button" href="https://ashmitthakur.github.io/Ashmit_Thakur_Resume.pdf">Resume</a>
+</header>
+
+<main id="main">
+
+<section class="top blue">
+  <div class="words">
+    <h1>Which city gets the next store?</h1>
+    <p class="lead">MarketLens ranks 22 cities in Ecuador from real supermarket sales. Quito comes first with the default weights. Move them and see if you still agree.</p>
+  </div>
+  <div class="lab">
+    <div>
+      <fieldset>
+        <legend>What matters to you?</legend>
+        <div class="slide"><label for="w0">Sales per store <output id="p0">40%</output></label><input type="range" id="w0" min="0" max="100" step="5" value="40"></div>
+        <div class="slide"><label for="w1">Purchases per store <output id="p1">30%</output></label><input type="range" id="w1" min="0" max="100" step="5" value="30"></div>
+        <div class="slide"><label for="w2">Growth of the same stores <output id="p2">20%</output></label><input type="range" id="w2" min="0" max="100" step="5" value="20"></div>
+        <div class="slide"><label for="w3">Range of products <output id="p3">10%</output></label><input type="range" id="w3" min="0" max="100" step="5" value="10"></div>
+      </fieldset>
+      <div class="choices" role="group" aria-label="Ready-made weights">
+        <button type="button" data-weights="40,30,20,10">Default</button>
+        <button type="button" data-weights="20,20,50,10">Growth</button>
+        <button type="button" data-weights="25,25,25,25">All equal</button>
+      </div>
+    </div>
+    <div>
+      <div aria-live="polite">
+        <p class="winner" id="winner">Quito comes first</p>
+        <p class="margin" id="margin">88 out of 100, 3 points ahead of Daule</p>
+      </div>
+      <ol class="all" id="all" aria-label="All 22 cities, best first"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="part full">
+  <div class="say">
+    <h2>Quito isn’t a safe answer</h2>
+    <p>There are 1,771 ways to split 100% between the four in steps of 5%. Daule comes first in about half of them, and Quito in about a third.</p>
+  </div>
+  <ol class="wins" aria-label="How often each city comes first, out of 1,771 ways to set the weights">
+    <li>Daule <i style="--share:49"></i><b>49%</b></li>
+    <li>Quito <i style="--share:32"></i><b>32%</b></li>
+    <li>Esmeraldas <i style="--share:9"></i><b>9%</b></li>
+    <li>Machala <i style="--share:6"></i><b>6%</b></li>
+    <li>Ambato <i style="--share:3"></i><b>3%</b></li>
+    <li>2 others <i style="--share:0.6"></i><b>1%</b></li>
+  </ol>
+  <div class="say">
+    <p>Quito wins when sales and purchases matter most. Daule does well on all four, but it has a single store, so its numbers rest on one shop. Quito has 18. So the useful answer is a short list of two, and a closer look at Daule.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>New stores don’t count as growth</h2>
+  <div class="say">
+    <p>A store that opened this year has sales now and none last year. Count it, and opening shops looks like growth. So a store only counts here if it sold something in both years. 53 of the 54 did.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>The AI never does the maths</h2>
+  <div class="say">
+    <p>In the full app, Python works out every number. The AI explains the results and answers questions about them. If it’s down, the ranking still works.</p>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What this can’t tell you</h2>
+  <ul class="plain">
+    <li><b>Money.</b> Sales here are units sold. The data has no prices, costs or profit.</li>
+    <li><b>The city itself.</b> It knows nothing about population, rent or competitors.</li>
+    <li><b>If a city is good.</b> The scores only compare these 22 with each other. An 88 isn’t “88% good”.</li>
+    <li><b>Today.</b> The year it looks at ended in August 2017.</li>
+  </ul>
+</section>
+
+<section class="part">
+  <h2>See more</h2>
+  <div class="say">
+    <p class="actions">
+      <a class="button solid" href="https://market-lens-livid-rho.vercel.app/">Open the full app</a>
+      <a href="https://github.com/AshmitThakur/MarketLens/blob/main/docs/METHODOLOGY.md">How the score works</a>
+      <a href="https://github.com/AshmitThakur/MarketLens">Code</a>
+    </p>
+    <p class="hint">The full app’s free server sleeps, so the first load can take up to a minute. The sales come from Kaggle’s <a href="https://www.kaggle.com/competitions/store-sales-time-series-forecasting">Store Sales competition</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="next">
+  <a href="../../#projects">All projects</a>
+  <a href="../preppilot/">How I tested PrepPilot</a>
+</footer>
+
+<script src="ranking.js?v=1"></script>
+</body>
+</html>

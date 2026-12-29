@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I tested PrepPilot | Ashmit Thakur</title>
+<meta name="description" content="PrepPilot writes interview briefs with AI. I ran it on 20 job descriptions and fixed it over five rounds. One round made it worse, so it was undone.">
+<link rel="canonical" href="https://ashmitthakur.github.io/projects/preppilot/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ashmitthakur.github.io/projects/preppilot/">
+<meta property="og:title" content="How I tested PrepPilot">
+<meta property="og:description" content="PrepPilot writes interview briefs with AI. I ran it on 20 job descriptions and fixed it over five rounds. One round made it worse, so it was undone.">
+<meta property="og:image" content="https://ashmitthakur.github.io/images/share-preppilot.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc917' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23bde5fa' d='M16 0h16v16H16z'/%3E%3Cpath fill='%232456d6' d='M0 16h16v16H0z'/%3E%3Cpath fill='%230a0f1c' d='M16 16h16v16H16z'/%3E%3C/svg%3E">
+<link rel="preload" href="../../fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=5">
+<link rel="stylesheet" href="../project.css?v=1">
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="nav">
+  <a class="name" href="../../">Ashmit Thakur</a>
+  <nav aria-label="Site">
+    <a href="../../#projects">Projects</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+  <a class="button" href="https://ashmitthakur.github.io/Ashmit_Thakur_Resume.pdf">Resume</a>
+</header>
+
+<main id="main">
+
+<section class="top halves yellow">
+  <div class="words">
+    <h1>How I tested PrepPilot</h1>
+    <p class="lead">PrepPilot uses AI to write a one-page interview brief. I ran it on 20 job descriptions and fixed what was wrong over five rounds. One round made things worse, so it was undone.</p>
+    <p class="actions">
+      <a class="button solid" href="https://preppilot-rosy.vercel.app">Open PrepPilot</a>
+      <a href="https://github.com/AshmitThakur/preppilot/blob/main/EVALUATION.md">Full test report</a>
+      <a href="https://github.com/AshmitThakur/preppilot">Code</a>
+    </p>
+  </div>
+  <div class="mixup">
+    <div><p>The job was at</p><b>Titan, the jewellery company</b></div>
+    <div><p>The first brief described</p><b>Titan, a US investment firm</b></div>
+  </div>
+</section>
+
+<section class="part full">
+  <div class="say">
+    <h2>Five rounds of fixes</h2>
+    <p>PrepPilot also scores how well a resume fits a job. To test that, I gave it better and worse resumes for the same job. Each square is one comparison, and it’s filled when the better resume scored higher.</p>
+  </div>
+  <ol class="rounds">
+    <li>
+      <div><h3>Before any fixes</h3></div>
+      <p>Only 18% of the news linked to a real article. Many links went to lists of headlines, and news from 2022 was shown as recent.</p>
+      <p class="squares"><i style="--n:11"></i> <span>11 of 15</span></p>
+    </li>
+    <li>
+      <div><h3>Choose better news</h3><p class="verdict">Kept</p></div>
+      <p>It now asks for dated stories from the last six months, and skips companies that only share the name. Every news item then linked to a real article. This round didn’t touch the scoring, so the two extra squares are probably luck.</p>
+      <p class="squares"><i style="--n:13"></i> <span>13 of 15</span></p>
+    </li>
+    <li>
+      <div><h3>Count a listed skill for less</h3><p class="verdict">Kept</p></div>
+      <p>Writing “Java” in a skills list earned as much as related work. Now it earns half of that.</p>
+      <p class="squares"><i style="--n:13"></i> <span>13 of 15</span></p>
+    </li>
+    <li class="undone">
+      <div><h3>Pick the requirements before reading the resume</h3><p class="verdict">Undone</p></div>
+      <p>This was meant to make scores steadier. They moved around more, and company facts got less reliable too.</p>
+      <p class="squares"><i style="--n:13"></i> <span>13 of 15</span></p>
+    </li>
+    <li>
+      <div><h3>Add a second fast AI model</h3><p class="verdict">Kept</p></div>
+      <p>When the first model was busy and the slow backup failed too, people got a basic template with no AI in it. A second fast model now steps in first. The slowest answer went from 39 seconds to 9.</p>
+      <p class="squares"><i style="--n:14"></i> <span>14 of 15</span></p>
+    </li>
+    <li>
+      <div><h3>Judge the work, not the industry</h3><p class="verdict">Kept</p></div>
+      <p>A strong resume tied with an average one because the AI quoted its skills list, not the React screen the person had built. It also marked people down for doing the same work in another industry.</p>
+      <p class="squares"><i style="--n:15"></i> <span>15 of 15</span></p>
+    </li>
+  </ol>
+</section>
+
+<section class="part full">
+  <div class="say">
+    <h2>Six jobs were kept aside</h2>
+    <p>Testing on the jobs you used for fixing proves little. So 6 of the 20 were picked at random and left out until the end. Most things got better there too. One got worse.</p>
+  </div>
+  <div class="tables">
+    <table class="results">
+      <caption>The 14 jobs used for fixing</caption>
+      <thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">News from the last six months</th><td>38%</td><td>100%</td></tr>
+        <tr><th scope="row">News linked to a real article</th><td>18%</td><td>100%</td></tr>
+        <tr><th scope="row">News backed by its source</th><td>98%</td><td>98%</td></tr>
+        <tr><th scope="row">Better resume scored higher</th><td>11 of 15</td><td>15 of 15</td></tr>
+        <tr><th scope="row">Slowest AI answer</th><td>42 s</td><td>14 s</td></tr>
+      </tbody>
+    </table>
+    <table class="results">
+      <caption>The 6 jobs kept aside</caption>
+      <thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">News from the last six months</th><td>14%</td><td>100%</td></tr>
+        <tr><th scope="row">News linked to a real article</th><td>24%</td><td>100%</td></tr>
+        <tr class="worse"><th scope="row">News backed by its source</th><td>21 of 21</td><td>20 of 24</td></tr>
+        <tr><th scope="row">Better resume scored higher</th><td>5 of 5</td><td>5 of 5</td></tr>
+        <tr><th scope="row">Slowest AI answer</th><td>12 s</td><td>10 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="part">
+  <h2>What is still wrong</h2>
+  <ul class="plain">
+    <li><b>A wrong detail.</b> Ather’s profit was for the July to September quarter, Q2. The brief said Q3.</li>
+    <li><b>Ordinary pages shown as news.</b> All four of Postman’s news items were pages from its own site.</li>
+    <li><b>The same story more than once.</b> Asian Paints’ results appeared three times.</li>
+    <li><b>A figure from nowhere.</b> Nykaa’s profit figure isn’t in the source it points to.</li>
+    <li><b>Scores still move.</b> One resume got 3, 4 and 5 for the same job. Treat the score as a rough guide.</li>
+  </ul>
+</section>
+
+<section class="part">
+  <h2>The AI isn’t trusted</h2>
+  <table class="checks">
+    <thead><tr><th scope="col">The AI says</th><th scope="col">Code checks</th></tr></thead>
+    <tbody>
+      <tr><td>A fact about the company</td><td>Its numbers and names must be in the source</td></tr>
+      <tr><td>“Your resume proves this”</td><td>That proof must really be in the resume</td></tr>
+      <tr><td>“You said this”</td><td>You must really have said it</td></tr>
+      <tr><td>A resume score</td><td>The AI doesn’t get to. Code works it out</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="part">
+  <h2>How far to trust this</h2>
+  <div class="say">
+    <p>It’s a small test. With 15 comparisons, one brief moves the result by 7 points. The job descriptions were written in the style of real ones, and the resumes are made up.</p>
+    <p>Everything was measured on 27 December 2026. An AI also judged some of the news and facts, and nobody has checked its answers by hand yet.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="next">
+  <a href="../../#projects">All projects</a>
+  <a href="../marketlens/">MarketLens: which city gets the next store?</a>
+</footer>
+
+</body>
+</html>
