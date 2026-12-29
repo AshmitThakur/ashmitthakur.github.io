@@ -262,6 +262,17 @@ dd b { font-weight: 700; }
 .contact .mail a { font-size: clamp(18px, 5.7vw, 24px); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; text-decoration-thickness: 2px; }
 .contact .button:hover { background: var(--black); border-color: var(--black); color: #fff; }
 
+/* ---------- Page not found (404.html) ---------- */
+
+.lost { display: grid; align-content: center; gap: 36px; min-height: calc(100svh - 68px); padding: 40px var(--edge); }
+.lost img { width: 100%; max-height: 62svh; object-fit: cover; object-position: 50% 18%; border-radius: 10px; }
+.lost .button.solid { background: var(--black); border-color: var(--black); color: #fff; }
+.lost .credit { font-size: 15px; }
+@media (min-width: 800px) {
+  .lost { grid-template-columns: 1fr 1fr; align-items: center; }
+  .lost .credit { grid-column: 2; margin-top: -20px; }
+}
+
 /* ---------- Bigger screens ---------- */
 
 @media (min-width: 640px) {

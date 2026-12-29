@@ -11,6 +11,7 @@ Plain HTML, CSS and JavaScript. There's no framework and nothing to build.
 | Any words or links | `index.html` |
 | Colours, sizes and layout | `style.css` (the colours are at the top) |
 | The duck fight, the small MarketLens ranking and the copy button | `script.js` |
+| The page people see at a wrong address | `404.html` |
 | Screenshots | `images/` |
 | The resume | Replace `Ashmit_Thakur_Resume.pdf` and keep the same name |
 
