@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashmit Thakur</title>
-<meta name="description" content="Third-year IT student at NIT Jalandhar, interested in product, strategy and AI. Four live projects: PrepPilot, DebLiga, MarketLens and FinSight AI.">
+<meta name="description" content="Third-year IT student at NIT Jalandhar, interested in product, strategy and AI. Five live projects: PrepPilot, Fight Me, DebLiga, MarketLens and FinSight AI.">
 <link rel="canonical" href="https://ashmitthakur.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ashmitthakur.github.io/">
 <meta property="og:title" content="Ashmit Thakur">
-<meta property="og:description" content="Third-year IT student at NIT Jalandhar, interested in product, strategy and AI. Four live projects.">
+<meta property="og:description" content="Third-year IT student at NIT Jalandhar, interested in product, strategy and AI. Five live projects.">
 <meta property="og:image" content="https://ashmitthakur.github.io/images/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc917' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23bde5fa' d='M16 0h16v16H16z'/%3E%3Cpath fill='%232456d6' d='M0 16h16v16H0z'/%3E%3Cpath fill='%230a0f1c' d='M16 16h16v16H16z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body id="top">
 
@@ -57,6 +57,12 @@
       <p class="cap"><b>PrepPilot</b> Interview prep that argues back</p>
     </a>
 
+    <a class="tile pink" href="#fightme">
+      <img src="images/duck.webp" width="876" height="823" alt="" aria-hidden="true">
+      <p class="bubble" aria-hidden="true">First the bread. Next they’ll ban water.</p>
+      <p class="cap"><b>Fight Me</b> Out-argue a duck</p>
+    </a>
+
     <a class="tile sky" href="#debliga">
       <div class="art bracket" aria-hidden="true">
         <div class="match"><p class="won">Rhetoric Rebels</p><p>Fifth Amendment</p></div>
@@ -87,7 +93,7 @@
 <section id="projects" aria-labelledby="projects-title">
   <div class="wrap intro">
     <h2 id="projects-title">Projects</h2>
-    <p>Four apps I built and put online. They’re all live, so you can open them and try things.</p>
+    <p>Five apps I built and put online. They’re all live, so you can open them and try things.</p>
   </div>
 
   <article class="split project" id="preppilot">
@@ -102,13 +108,54 @@
       <p class="made">Built with Next.js, TypeScript, Supabase and Gemini</p>
       <p class="actions">
         <a class="button solid" href="https://preppilot-rosy.vercel.app">Open PrepPilot</a>
-        <a href="https://preppilot-rosy.vercel.app/sample">See a sample brief</a>
+        <a href="https://preppilot-rosy.vercel.app/sample">Sample brief</a>
         <a href="https://github.com/AshmitThakur/preppilot">Code</a>
       </p>
     </div>
-    <a class="panel yellow" href="https://preppilot-rosy.vercel.app">
+    <div class="panel yellow">
+      <a class="shot" href="https://preppilot-rosy.vercel.app">
       <img src="images/preppilot.webp" width="1200" height="750" loading="lazy" alt="PrepPilot’s home page. A student’s answer says the page got fifty percent faster, and the interviewer asks: Fifty percent faster than what? How did you measure it?">
-    </a>
+      </a>
+      <table class="results">
+        <caption>I tested it on 20 job descriptions, then improved it</caption>
+        <thead><tr><td></td><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">News linked to a real article, 14 jobs</th><td>18%</td><td>100%</td></tr>
+          <tr><th scope="row">Better resume scored higher, 14 jobs</th><td>11 of 15</td><td>15 of 15</td></tr>
+          <tr><th scope="row">News backed by its source, 6 jobs I kept aside <span>Got worse. Not fixed yet.</span></th><td>21 of 21</td><td>20 of 24</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="split project" id="fightme">
+    <div class="words">
+      <h3>Fight Me</h3>
+      <p class="lead">Out-argue a duck, then find out how many people agree with you.</p>
+      <ul>
+        <li>Eight animals argue with tricks people really use, like the straw man. You win by spotting them.</li>
+        <li>48 debates come with a published poll. The result stays hidden until you pick a side.</li>
+        <li>It will also map how people argue about any topic, using public posts. That part is built but not switched on yet.</li>
+      </ul>
+      <p class="made">Built with Next.js, React and TypeScript</p>
+      <p class="actions">
+        <a class="button solid" href="https://fight-me-seven.vercel.app">Open Fight Me</a>
+        <a href="https://github.com/AshmitThakur/fight-me">Code</a>
+      </p>
+    </div>
+    <div class="panel pink">
+      <div class="fight" id="fight">
+        <div class="duck">
+          <img src="images/duck.webp" width="876" height="823" loading="lazy" alt="A duck, looking offended">
+          <p class="bubble" id="duck-says" aria-live="polite">First the bread. Next they’ll ban water.</p>
+        </div>
+        <div class="replies">
+          <p>Your side: <b>Nobody owes you bread.</b></p>
+          <div id="replies"></div>
+        </div>
+      </div>
+      <p class="note">Your turn. Three rounds from the real game. Duck photo by <a href="https://commons.wikimedia.org/wiki/File:Mallard-Portrait-Snow.jpg">Charles Homler</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped.</p>
+    </div>
   </article>
 
   <article class="split project" id="debliga">
@@ -243,6 +290,6 @@
   </p>
 </footer>
 
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

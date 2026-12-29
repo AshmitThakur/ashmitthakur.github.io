@@ -9,6 +9,7 @@
 
   /* One colour per project. They stay the same in light and dark mode. */
   --yellow: #ffc917;
+  --pink: #ff6ba6;
   --sky: #bde5fa;
   --blue: #2456d6;
   --night: #0a0f1c;
@@ -114,14 +115,25 @@ img { display: block; max-width: 100%; height: auto; }
 .tile:hover .cap b { text-decoration: underline; text-decoration-thickness: 2px; }
 
 .yellow { background: var(--yellow); color: var(--black); }
+.pink { background: var(--pink); color: var(--black); }
 .sky { background: var(--sky); color: var(--black); }
 .blue { background: var(--blue); color: #fff; }
 .night { background: var(--night); color: #fff; }
+
+.tile:first-child { grid-column: 1 / -1; min-height: 0; }
 
 /* PrepPilot: a claim, and the question it can't answer */
 .ask { font-size: clamp(14px, 4.6cqw, 17px); line-height: 1.4; }
 .ask mark { white-space: nowrap; padding: 0.1em 0.25em; color: inherit; background: linear-gradient(#fff, #fff) 0 0 / 100% 100% no-repeat; animation: sweep 0.6s 0.2s ease-out backwards; }
 .ask .big { margin-top: 0.22em; font-size: clamp(29px, 16.5cqw, 72px); font-weight: 850; line-height: 0.98; letter-spacing: -0.035em; }
+
+/* Fight Me: a duck with an opinion */
+.bubble { padding: 0.6em 0.8em; border-radius: 14px 14px 14px 3px; background: #fff; color: var(--black); font-weight: 600; line-height: 1.25; }
+.tile.pink { position: relative; }
+.tile.pink img { position: absolute; inset: 0 0 0 auto; width: 52%; height: 100%; object-fit: cover; object-position: 45% 20%; }
+.tile.pink p { position: relative; }
+.tile.pink .bubble { max-width: 66%; font-size: clamp(14px, 5.4cqw, 20px); }
+.tile.pink .cap { max-width: 44%; }
 
 /* DebLiga: the real 2026 semi-finals */
 .bracket { display: grid; gap: 8px; font-size: 13px; line-height: 1.25; }
@@ -141,7 +153,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* MarketLens: all 22 cities by score */
 .columns p { font-size: clamp(13px, 4.6cqw, 17px); font-weight: 700; }
-.columns div { display: flex; align-items: flex-end; gap: clamp(2px, 1cqw, 4px); height: clamp(92px, 46cqw, 210px); margin-top: 6px; }
+.columns div { display: flex; align-items: flex-end; gap: clamp(2px, 1cqw, 4px); height: clamp(84px, 32cqw, 170px); margin-top: 6px; }
 .columns i { flex: 1; height: calc(var(--h) * 1.13%); background: #8eabf5; transform-origin: bottom; animation: grow 0.6s calc(var(--i) * 16ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
 .columns i:first-child { background: #fff; }
 
@@ -168,8 +180,33 @@ img { display: block; max-width: 100%; height: auto; }
 
 .panel { overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: clamp(20px, 5vw, 68px); }
 .panel img { width: 100%; max-width: 780px; border-radius: 10px; box-shadow: 0 22px 44px -20px rgb(10 15 28 / 0.55), 0 0 0 1px rgb(10 15 28 / 0.12); transition: transform 0.25s; }
-a.panel:hover img { transform: translateY(-5px); }
+.shot { width: 100%; max-width: 780px; }
+.shot:hover img, a.panel:hover img { transform: translateY(-5px); }
 a.panel:focus-visible { outline-offset: -8px; }
+
+/* PrepPilot's test results */
+.results { width: 100%; max-width: 780px; margin-top: 8px; border-collapse: collapse; line-height: 1.3; }
+.results caption { padding-bottom: 12px; font-size: clamp(19px, 1.6vw, 23px); font-weight: 800; letter-spacing: -0.015em; text-align: left; }
+.results th, .results td { padding: 11px 0; font-weight: 500; text-align: left; vertical-align: baseline; }
+.results thead > tr > * { padding-block: 0 6px; font-size: 15px; }
+.results tbody tr { border-top: 1.5px solid var(--black); }
+.results td, .results thead th { width: 5.4em; padding-left: 12px; text-align: right; white-space: nowrap; }
+.results thead td { width: auto; }
+.results tbody td:last-child { font-weight: 800; }
+.results span { display: block; font-weight: 750; }
+
+/* The duck fight */
+.fight { width: 100%; max-width: 780px; border-radius: 10px; overflow: hidden; background: #f7f6f9; color: var(--black); }
+.duck { position: relative; }
+.duck img { width: 100%; max-width: none; height: clamp(230px, 24vw, 330px); object-fit: cover; object-position: 50% 18%; border-radius: 0; box-shadow: none; }
+.duck .bubble { position: absolute; left: 16px; right: 16px; bottom: 16px; width: fit-content; font-size: clamp(17px, 1.6vw, 22px); }
+.replies { padding: 18px 16px 16px; }
+.replies > div { display: grid; gap: 8px; margin-top: 12px; }
+.replies button { min-height: 48px; padding: 10px 16px; border: 0; border-radius: 10px; background: #fff; color: inherit; font: inherit; font-weight: 550; line-height: 1.3; text-align: left; cursor: pointer; }
+.replies button:hover { background: #ffd9e7; }
+.replies .next { justify-self: start; background: var(--black); color: #fff; font-weight: 650; }
+.replies .next:hover { background: var(--blue); }
+.replies strong { font-size: 19px; }
 
 /* The small MarketLens ranking */
 .mini { width: 100%; max-width: 560px; padding: clamp(18px, 2.6vw, 32px); border-radius: 10px; background: #fff; color: var(--black); }
@@ -198,6 +235,7 @@ a.panel:focus-visible { outline-offset: -8px; }
 .ranking b { font-weight: inherit; text-align: right; }
 .weights { margin-top: 12px; color: #59626d; font-size: 15px; line-height: 1.4; }
 .note { width: 100%; max-width: 560px; font-size: 16px; }
+.fight + .note { max-width: 780px; }
 
 /* The FinSight AI examples */
 .entries { width: 100%; max-width: 700px; border-collapse: collapse; font-size: clamp(16px, 1.95vw, 28px); line-height: 1.25; }
@@ -254,7 +292,7 @@ dd b { font-weight: 700; }
 @media (min-width: 960px) {
   .split { grid-template-columns: 1fr 1fr; }
   .split > .words { align-self: center; padding: 56px clamp(36px, 4.4vw, 56px) 56px var(--edge); }
-  .tiles { grid-auto-rows: minmax(clamp(270px, 38svh, 370px), auto); }
+  .tiles { grid-auto-rows: minmax(clamp(230px, 27svh, 330px), auto); }
   .panel { min-height: 600px; }
   .actions { column-gap: 16px; }
   .row { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 56px; }

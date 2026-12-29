@@ -1,7 +1,94 @@
-// The page works without this file, apart from two small things:
-// the MarketLens mini ranking and the "Copy email" button.
+// The page works without this file, apart from three small things:
+// the duck fight, the MarketLens mini ranking and the "Copy email" button.
 
 {
+  // ---------- The duck fight ----------
+
+  // Three rounds from src/lib/fight.ts in the Fight Me repo.
+  // Each reply is [what you say, what the duck says back, how good it was].
+  const rounds = [
+    {
+      says: "First the bread. Next they’ll ban water.",
+      trick: "The slippery slope",
+      why: "There are about forty steps between bread and water, and it skipped all of them.",
+      replies: [
+        ["Water is quite hard to ban.", "That’s what they said about bread.", "weak"],
+        ["How do we get from bread to water?", "Quickly. That’s what makes it scary.", "good"],
+        ["Good idea. Water first, then the whole pond.", "THEY ADMITTED IT.", "bad"],
+      ],
+    },
+    {
+      says: "Oh, so you want ducks to STARVE?",
+      trick: "The straw man",
+      why: "You said no free bread. Nobody said starve.",
+      replies: [
+        ["I said no bread. You live in a salad.", "It’s a WET salad.", "good"],
+        ["Yes. Every single duck.", "Screenshotted.", "bad"],
+        ["Can we please not shout? People are looking.", "I’m not shouting. This is my face.", "weak"],
+      ],
+    },
+    {
+      says: "My cousin ate nothing but bread and he was HUGE.",
+      trick: "One cousin",
+      why: "Everybody has a cousin for everything. That’s not data, that’s a wedding.",
+      replies: [
+        ["My cousin never ate bread and he’s bigger.", "Cousin fight. Let’s go. Saturday.", "bad"],
+        ["Is he OK?", "He’s bread now.", "weak"],
+        ["One cousin isn’t a study.", "He was the size of several cousins.", "good"],
+      ],
+    },
+  ];
+  const verdicts = { good: "Good one.", weak: "Weak, but fine.", bad: "You helped the duck." };
+
+  const duckSays = document.getElementById("duck-says");
+  const replyBox = document.getElementById("replies");
+  let round = 0;
+  let wins = 0;
+
+  function addButton(text, onClick, className = "") {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.className = className;
+    button.addEventListener("click", onClick);
+    replyBox.append(button);
+    return button;
+  }
+
+  function addText(tag, text) {
+    const line = document.createElement(tag);
+    line.textContent = text;
+    replyBox.append(line);
+  }
+
+  function showRound() {
+    duckSays.textContent = rounds[round].says;
+    replyBox.replaceChildren();
+    rounds[round].replies.forEach((reply) => addButton(reply[0], () => answer(reply)));
+  }
+
+  function answer([, duckReply, quality]) {
+    const { trick, why } = rounds[round];
+    if (quality === "good") wins++;
+    duckSays.textContent = duckReply;
+    replyBox.replaceChildren();
+    addText("strong", verdicts[quality]);
+    addText("p", `The duck’s trick: ${trick.toLowerCase()}. ${why}`);
+    round++;
+    const last = round === rounds.length;
+    addButton(last ? "See who won" : "Next round", last ? showResult : showRound, "next").focus({ preventScroll: true });
+  }
+
+  function showResult() {
+    duckSays.textContent = wins >= 2 ? "The duck has blocked you." : "You lost an argument to a duck.";
+    replyBox.replaceChildren();
+    addText("strong", `You won ${wins} of ${rounds.length} rounds.`);
+    addText("p", wins >= 2 ? "Seven more animals are waiting in the full game." : "Nobody has to know.");
+    addButton("Fight again", () => { round = wins = 0; showRound(); }, "next").focus({ preventScroll: true });
+  }
+
+  showRound();
+
   // ---------- MarketLens mini ranking ----------
 
   // Each city's score out of 100 for sales, transactions, growth and range.
@@ -39,7 +126,7 @@
   };
 
   const ranking = document.getElementById("ranking");
-  const answer = document.getElementById("answer");
+  const headline = document.getElementById("answer");
   const weightsText = document.getElementById("weights");
   const buttons = document.querySelectorAll("[data-weights]");
 
@@ -72,7 +159,7 @@
     });
 
     const [sales, transactions, growth, range] = weights;
-    answer.textContent = `Look at ${ranked[0].name} first`;
+    headline.textContent = `Look at ${ranked[0].name} first`;
     weightsText.textContent = `Sales ${sales}%, transactions ${transactions}%, growth ${growth}%, range ${range}%`;
     buttons.forEach((b) => b.setAttribute("aria-pressed", b.dataset.weights === preset));
   }
