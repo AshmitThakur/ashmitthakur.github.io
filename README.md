@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. There's no framework and nothing to build.
 | The duck fight, the small MarketLens ranking and the copy button | `script.js` |
 | The page people see at a wrong address | `404.html` |
 | Screenshots | `images/` |
-| The resume | Replace `Ashmit_Thakur_Resume.pdf` and keep the same name |
+| The resume | Replace `Ashmit_Thakur_Resume.pdf` and keep the same name. Use the version without a phone number, since anyone can download it |
 
 After changing `style.css` or `script.js`, raise the `?v=` number in `index.html`, so browsers fetch the new file.
 
